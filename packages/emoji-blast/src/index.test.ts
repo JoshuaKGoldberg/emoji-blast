@@ -151,6 +151,17 @@ describe("emojiBlast", () => {
 		expect(getCenter(emoji)).toEqual({ x: 230, y: 160 });
 	});
 
+	it("lets an emoji fall when it's released right after being pressed", () => {
+		emojiBlast({ emojiCount: 1, physics: falling, position });
+		const [emoji] = getEmojis();
+
+		firePointer("pointerdown", 200, 200);
+		firePointer("pointerup", 200, 200);
+		vi.advanceTimersByTime(500);
+
+		expect(getCenter(emoji).y).toBeGreaterThan(position.y);
+	});
+
 	it("throws an emoji onwards and lets it fall when a drag is released", () => {
 		emojiBlast({ emojiCount: 1, physics: falling, position });
 		const [emoji] = getEmojis();
