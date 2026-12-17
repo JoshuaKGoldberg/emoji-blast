@@ -140,6 +140,18 @@ describe("emojiBlast", () => {
 		expect(getCenter(emoji)).toEqual(position);
 	});
 
+	it("keeps an emoji in place when it's pressed off-center without moving", () => {
+		emojiBlast({ emojiCount: 1, physics: weightless, position });
+		const [emoji] = getEmojis();
+
+		firePointer("pointerdown", 210, 205);
+		vi.advanceTimersByTime(20);
+		firePointer("pointerup", 210, 205);
+		vi.advanceTimersByTime(500);
+
+		expect(getCenter(emoji)).toEqual(position);
+	});
+
 	it("moves an emoji with the pointer when it's dragged", () => {
 		emojiBlast({ emojiCount: 1, physics: falling, position });
 		const [emoji] = getEmojis();
