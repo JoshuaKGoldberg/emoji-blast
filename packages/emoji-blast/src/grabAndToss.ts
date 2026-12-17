@@ -92,6 +92,7 @@ export const grabAndToss = ((): EmojiEvents => {
 		activelyDraggedEmoji.actor.element.style.cursor = "grab";
 
 		activelyDraggedEmoji = undefined;
+		document.removeEventListener("pointercancel", onToss);
 		document.removeEventListener("pointermove", onDrag);
 		document.removeEventListener("pointerup", onToss);
 	};
@@ -118,6 +119,7 @@ export const grabAndToss = ((): EmojiEvents => {
 
 			actor.element.style.cursor = "grabbing";
 
+			document.addEventListener("pointercancel", onToss);
 			document.addEventListener("pointermove", onDrag);
 			document.addEventListener("pointerup", onToss);
 
