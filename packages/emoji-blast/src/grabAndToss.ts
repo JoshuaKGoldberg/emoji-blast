@@ -121,7 +121,7 @@ export const grabAndToss = ((): EmojiEvents => {
 			document.addEventListener("pointermove", onDrag);
 			document.addEventListener("pointerup", onToss);
 
-			let lastCoordinates = startingCoordinates;
+			let lastCoordinates = { ...actor.position };
 
 			sampleInterval = setInterval(() => {
 				if (!activelyDraggedEmoji) {
