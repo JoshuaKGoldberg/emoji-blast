@@ -33,14 +33,18 @@ export type EmojiEvents = Partial<{
  */
 const attributeIndicator = "data-emoji-blast-events-initialized";
 
-const domNodesToActors = new WeakMap<EventTarget, EmojiActor>();
+interface RegisteredActor {
+	actor: EmojiActor;
+	events: EmojiEvents;
+}
 
-const eventHandler =
-	<TriggerEvent extends Event>(handler?: EmojiEventHandler<TriggerEvent>) =>
-	(event: TriggerEvent) => {
-		const actor = event.target && domNodesToActors.get(event.target);
-		if (actor) {
-			handler?.({ actor, event });
+const domNodesToActors = new WeakMap<EventTarget, RegisteredActor>();
+
+const createEventListener =
+	(name: keyof EmojiEvents) => (event: PointerEvent) => {
+		const registered = event.target && domNodesToActors.get(event.target);
+		if (registered) {
+			registered.events[name]?.({ actor: registered.actor, event });
 		}
 	};
 
@@ -50,7 +54,7 @@ export function initializeEvents(
 	events: EmojiEvents,
 ) {
 	for (const actor of actors) {
-		domNodesToActors.set(actor.element, actor);
+		domNodesToActors.set(actor.element, { actor, events });
 	}
 
 	if (container.hasAttribute(attributeIndicator)) {
@@ -59,6 +63,9 @@ export function initializeEvents(
 
 	container.setAttribute(attributeIndicator, "true");
 
-	container.addEventListener("click", eventHandler(events.onClick));
-	container.addEventListener("pointerdown", eventHandler(events.onPointerdown));
+	container.addEventListener("click", createEventListener("onClick"));
+	container.addEventListener(
+		"pointerdown",
+		createEventListener("onPointerdown"),
+	);
 }
