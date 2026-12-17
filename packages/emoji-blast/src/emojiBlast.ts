@@ -92,6 +92,15 @@ export const defaultCreateContainer = (() => {
 
 		container = document.createElement("div");
 
+		// Emojis are offset from where their container is, so it's pinned to the
+		// viewport's corner. That makes a stacking context, hence the z-index.
+		Object.assign(container.style, {
+			left: "0",
+			position: "fixed",
+			top: "0",
+			zIndex: "2147483647",
+		});
+
 		document.body.prepend(container);
 
 		return container;
