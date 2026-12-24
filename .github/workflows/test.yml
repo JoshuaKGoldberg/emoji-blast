@@ -4,6 +4,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/prepare
+      - run: pnpm --filter emoji-blast exec playwright install chromium --only-shell --with-deps
       - run: pnpm build
       - run: pnpm run test --coverage
       - name: Codecov
