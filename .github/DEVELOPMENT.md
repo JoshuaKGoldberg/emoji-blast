@@ -64,7 +64,13 @@ Each should be shown in VS Code, and can be run manually on the command-line:
 ## Testing
 
 [Vitest](https://vitest.dev) is used for tests.
-You can run it on the command-line:
+The `emoji-blast` package's tests run in a real browser with [Vitest Browser Mode](https://vitest.dev/guide/browser), so you'll need to install one once:
+
+```shell
+pnpm --filter emoji-blast exec playwright install chromium --only-shell
+```
+
+You can then run tests on the command-line:
 
 ```shell
 pnpm run test
