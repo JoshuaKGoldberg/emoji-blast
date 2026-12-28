@@ -166,6 +166,25 @@ describe("emojiBlast", () => {
 		expect(actual.x).toBeGreaterThan(220);
 		expect(actual.y).toBeGreaterThan(200);
 	});
+
+	it("lets another emoji be dragged when the first drag is cancelled", () => {
+		emojiBlast({ emojiCount: 1, physics: weightless, position });
+		emojiBlast({
+			emojiCount: 1,
+			physics: weightless,
+			position: { x: 300, y: 200 },
+		});
+		const [, second] = getEmojis();
+
+		firePointer("pointerdown", 200, 200);
+		vi.advanceTimersByTime(20);
+		firePointer("pointercancel", 200, 200);
+		firePointer("pointerdown", 300, 200);
+		firePointer("pointermove", 330, 160);
+		vi.advanceTimersByTime(20);
+
+		expect(getCenter(second)).toEqual({ x: 330, y: 160 });
+	});
 });
 
 describe("emojiBlasts", () => {
