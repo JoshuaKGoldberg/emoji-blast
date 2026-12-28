@@ -46,6 +46,7 @@ beforeEach(() => {
 afterEach(() => {
 	// Grabs are tracked across blasts, so any still held need to be let go.
 	document.dispatchEvent(new PointerEvent("pointerup"));
+	document.body.removeAttribute("style");
 	document.body.replaceChildren();
 	vi.useRealTimers();
 });
@@ -70,6 +71,26 @@ describe("emojiBlast", () => {
 		const [emoji] = getEmojis();
 
 		expect(getCenter(emoji)).toEqual(position);
+	});
+
+	it("centers emojis on a point when the body has a margin", () => {
+		document.body.style.margin = "8px";
+		emojiBlast({ emojiCount: 1, physics: weightless, position });
+
+		const [emoji] = getEmojis();
+
+		expect(getCenter(emoji)).toEqual(position);
+	});
+
+	it("shows emojis in front when page content has a z-index", () => {
+		const content = document.createElement("div");
+		content.style.cssText = "inset: 0; position: fixed; z-index: 1000;";
+		document.body.append(content);
+
+		emojiBlast({ emojiCount: 1, physics: weightless, position });
+
+		const [emoji] = getEmojis();
+		expect(document.elementFromPoint(position.x, position.y)).toBe(emoji);
 	});
 
 	it("processes emojis before they're on the page when process is provided", () => {
