@@ -74,13 +74,10 @@ export const grabAndToss = ((): EmojiEvents => {
 		const TOSS_SENSITIVITY = 75;
 		const MAX_VELOCITY = 50;
 
-		// A quick press can be released before any points are sampled
-		const sampleCount = Math.max(samplePoints.length, 1);
-
 		const xVelocity =
-			(decayedSamplePointTotal.x / sampleCount) * TOSS_SENSITIVITY;
+			(decayedSamplePointTotal.x / samplePoints.length) * TOSS_SENSITIVITY;
 		const yVelocity =
-			(decayedSamplePointTotal.y / sampleCount) * TOSS_SENSITIVITY;
+			(decayedSamplePointTotal.y / samplePoints.length) * TOSS_SENSITIVITY;
 
 		activelyDraggedEmoji.actor.update({
 			gravity: {
