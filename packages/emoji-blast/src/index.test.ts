@@ -83,6 +83,28 @@ describe("emojiBlast", () => {
 		expect(connected).toEqual([false, false]);
 	});
 
+	it("calls only the clicked emoji's handler when blasts share a container", () => {
+		const onClickFirst = vi.fn();
+		const onClickSecond = vi.fn();
+		emojiBlast({
+			emojiCount: 1,
+			events: { onClick: onClickFirst },
+			physics: weightless,
+			position,
+		});
+		emojiBlast({
+			emojiCount: 1,
+			events: { onClick: onClickSecond },
+			physics: weightless,
+			position: { x: 300, y: 200 },
+		});
+
+		firePointer("click", 300, 200);
+
+		expect(onClickFirst).not.toHaveBeenCalled();
+		expect(onClickSecond).toHaveBeenCalledOnce();
+	});
+
 	it("moves emojis straight down when only gravity is applied", () => {
 		emojiBlast({ emojiCount: 1, physics: falling, position });
 		const [emoji] = getEmojis();
